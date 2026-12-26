@@ -2,7 +2,7 @@
 @section('title', 'Estimates and billing')
 @section('description', 'How estimates, additional charges and itemised bills work at the clinic.')
 @section('heading', 'Estimates and billing')
-@section('lead', 'What you are told before treatment, and what you receive after it.')
+@section('lead', 'How we explain costs before treatment and what your bill includes.')
 @section('content')
 @php $sample = ['consult_general', 'dressing', 'injection']; @endphp
 <div class="wrap section split">

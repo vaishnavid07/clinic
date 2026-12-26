@@ -63,6 +63,11 @@ class ClinicSiteTest extends TestCase
         $this->post(route('appointment.store'), ['name' => 'T', 'phone' => '12345', 'doctor' => 'general', 'date' => $sunday])
             ->assertSessionHasErrors(['phone', 'date', 'consent']);
         $this->post(route('appointment.store'), ['doctor' => ['x'], 'phone' => ['x'], 'date' => $sunday])->assertSessionHasErrors(['doctor', 'phone']);
+        $this->get(route('appointment'))
+            ->assertOk()
+            ->assertSee('Check the highlighted fields')
+            ->assertSee('href="#phone"', false)
+            ->assertSee('href="#doctor"', false);
         $this->assertSame(0, Appointment::count());
     }
 

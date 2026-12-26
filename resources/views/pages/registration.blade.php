@@ -6,7 +6,7 @@
 @section('content')
 @php $r = $clinic['registration']; @endphp
 <div class="wrap section narrow">
-    <dl class="facts panel">
+    <dl class="facts registration-details">
         @foreach (['Name of establishment' => $clinic['name'], 'Registration number' => $r['number'], 'Type of registration' => $r['type'], 'Category' => $r['category'], 'System of medicine' => $r['system'], 'Owner' => $r['owner'], 'Registering authority' => $r['authority'], 'Date of issue' => $r['issued'], 'Valid until' => $r['valid_until'], 'Address' => implode(', ', $clinic['address'])] as $label => $value)
             <div><dt>{{ $label }}</dt><dd>{{ $value }}</dd></div>
         @endforeach

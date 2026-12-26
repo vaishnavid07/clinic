@@ -8,10 +8,11 @@
 <div class="wrap section split">
     <div>
         @if (session('reference'))
-            <div class="success" role="status"><h2>We have your request</h2><p>Reference number: <strong>{{ session('reference') }}</strong></p><p>Your visit is not booked until reception calls to confirm it.</p></div>
+            <div class="success" role="status"><h2>We have your request</h2><p>Reference number: <strong>{{ session('reference') }}</strong></p><p>Reception will call to confirm your visit.</p></div>
         @else
             <form method="post" action="{{ route('appointment.store') }}">
                 @csrf
+                @include('partials.form-errors')
                 @include('partials.field', ['name' => 'name', 'label' => 'Patient’s name', 'autocomplete' => 'name'])
                 @include('partials.field', ['name' => 'phone', 'label' => 'Mobile number', 'type' => 'tel', 'autocomplete' => 'tel'])
                 @include('partials.field', ['name' => 'doctor', 'label' => 'Doctor', 'type' => 'select', 'selected' => is_string($asked) ? $asked : '', 'options' => array_map(fn ($d) => $d['name'].', '.$d['specialty'], $clinic['doctors'])])
@@ -22,7 +23,7 @@
         @endif
     </div>
     <div class="panel">
-        <h2>Who is here when</h2>
+        <h2>Consultation hours</h2>
         @php $dayNames = [1 => 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']; @endphp
         <dl class="facts">
             @foreach ($clinic['doctors'] as $doctor)

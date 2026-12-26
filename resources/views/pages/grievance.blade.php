@@ -12,6 +12,7 @@
         @else
             <form method="post" action="{{ route('grievance.store') }}">
                 @csrf
+                @include('partials.form-errors')
                 @include('partials.field', ['name' => 'name', 'label' => 'Your name', 'autocomplete' => 'name'])
                 @include('partials.field', ['name' => 'phone', 'label' => 'Mobile number', 'type' => 'tel', 'autocomplete' => 'tel'])
                 @include('partials.field', ['name' => 'category', 'label' => 'What is it about?', 'type' => 'select', 'options' => \App\Models\Complaint::CATEGORIES])
@@ -24,8 +25,8 @@
     </div>
     <div class="prose">
         <div class="panel">
-            <h2>Who will answer</h2>
-            <p><strong>{{ $g['name'] }}</strong><br>{{ $g['role'] }}<br>{{ $g['phone'] }}<br>{{ $g['email'] }}</p>
+            <h2>Patient grievance officer</h2>
+            <p><strong>{{ $g['name'] }}</strong><br>{{ $g['phone'] }}<br>{{ $g['email'] }}</p>
             <p>First reply within {{ $g['acknowledge'] }}. Outcome within {{ $g['resolve'] }}.</p>
         </div>
         <h2>In person</h2>

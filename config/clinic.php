@@ -5,12 +5,12 @@
 | Clinic content
 |--------------------------------------------------------------------------
 | EVERYTHING HERE IS DUMMY DATA. Replace it with the real clinic's details,
-| then set CLINIC_DEMO=false in .env. While demo mode is on, every page shows
+| then set CLINIC_DEMO=false in .env. While demo mode is on, the site shows
 | a "sample data" notice and asks search engines not to index the site.
 |
 | Rates appear on the site in English, Hindi and Marathi. Patients cannot be
 | charged more than the amounts published here, so keep this list identical
-| to the one displayed at reception and update 'rates_effective' on change.
+| to the one displayed at reception and update 'rates_updated' and 'rates_effective' on change.
 */
 
 return [
@@ -99,11 +99,12 @@ return [
         ['name' => 'Blood tests', 'text' => 'Samples are collected here. You may use any laboratory you prefer.', 'rate' => 'cbc'],
     ],
 
+    'rates_updated' => '26 December 2026',
     'rates_effective' => '1 January 2027',
 
     'rates' => [
         'consultation' => [
-            'title' => ['en' => 'Consultation', 'hi' => 'परामर्श', 'mr' => 'सल्लामसलत'],
+            'title' => ['en' => 'Consultations', 'hi' => 'परामर्श', 'mr' => 'सल्लामसलत'],
             'items' => [
                 'consult_general' => ['amount' => 300, 'en' => 'General consultation', 'hi' => 'सामान्य परामर्श', 'mr' => 'सर्वसाधारण तपासणी'],
                 'consult_specialist' => ['amount' => 600, 'en' => 'Specialist consultation', 'hi' => 'विशेषज्ञ परामर्श', 'mr' => 'तज्ज्ञ डॉक्टरांची तपासणी'],
@@ -120,7 +121,7 @@ return [
             ],
         ],
         'investigations' => [
-            'title' => ['en' => 'Investigations', 'hi' => 'जाँच', 'mr' => 'चाचण्या'],
+            'title' => ['en' => 'Tests', 'hi' => 'जाँच', 'mr' => 'चाचण्या'],
             'items' => [
                 'ecg' => ['amount' => 350, 'en' => 'ECG', 'hi' => 'ईसीजी', 'mr' => 'ईसीजी'],
                 'sugar' => ['amount' => 80, 'en' => 'Blood sugar (finger prick)', 'hi' => 'रक्त शर्करा (उँगली से)', 'mr' => 'रक्तातील साखर (बोटातून)'],
@@ -138,9 +139,66 @@ return [
     ],
 
     'rates_text' => [
-        'en' => ['title' => 'Rates and charges', 'item' => 'Service', 'amount' => 'Charge', 'effective' => 'In effect from', 'note' => 'You will not be charged more than these rates. If your condition calls for something extra, we give you a written estimate and ask for your consent first, except in an emergency. You will receive an itemised bill.'],
+        'en' => ['title' => 'Treatment charges', 'item' => 'Service', 'amount' => 'Charge', 'effective' => 'In effect from', 'note' => 'The listed charges are the most you’ll pay for each item. If you need additional care, we’ll give you a written estimate and ask for your consent first, except in an emergency. You’ll receive an itemised bill.'],
         'hi' => ['title' => 'दरें और शुल्क', 'item' => 'सेवा', 'amount' => 'शुल्क', 'effective' => 'लागू होने की तिथि', 'note' => 'आपसे इन दरों से अधिक शुल्क नहीं लिया जाएगा। यदि आपकी स्थिति के कारण कुछ अतिरिक्त आवश्यक हो, तो आपातकाल को छोड़कर, हम पहले लिखित अनुमान देंगे और आपकी सहमति लेंगे। आपको मदवार बिल दिया जाएगा।'],
         'mr' => ['title' => 'दर आणि शुल्क', 'item' => 'सेवा', 'amount' => 'शुल्क', 'effective' => 'लागू दिनांक', 'note' => 'तुमच्याकडून या दरांपेक्षा जास्त शुल्क घेतले जाणार नाही. तुमच्या प्रकृतीमुळे काही अतिरिक्त आवश्यक असल्यास, आपत्कालीन परिस्थिती वगळता, आम्ही आधी लेखी अंदाजपत्रक देऊ आणि तुमची संमती घेऊ. तुम्हाला बाबनिहाय बिल दिले जाईल.'],
+    ],
+
+    'rates_ui' => [
+        'en' => [
+            'description' => 'Consultations, procedures, tests and facilities.',
+            'language' => 'Language',
+            'contents' => 'Jump to a category',
+            'print' => 'Print',
+            'download' => 'Download CSV',
+            'search' => 'Find a charge',
+            'placeholder' => 'Search services, e.g. ECG',
+            'category' => 'Category',
+            'all' => 'All categories',
+            'result' => 'Services shown: :count',
+            'empty' => 'No services match your search.',
+            'reset' => 'Clear filters',
+            'demo' => 'Illustrative prices',
+            'updated' => 'Last updated',
+            'billing' => 'Estimates and bills',
+            'billing_link' => 'Read about estimates and billing',
+        ],
+        'hi' => [
+            'description' => 'परामर्श, प्रक्रियाओं, जाँच और सुविधाओं के शुल्क।',
+            'language' => 'भाषा',
+            'contents' => 'शुल्क की श्रेणियाँ',
+            'print' => 'प्रिंट करें',
+            'download' => 'CSV डाउनलोड करें',
+            'search' => 'शुल्क खोजें',
+            'placeholder' => 'सेवा खोजें, जैसे ईसीजी',
+            'category' => 'श्रेणी',
+            'all' => 'सभी श्रेणियाँ',
+            'result' => 'दिखाई गई सेवाएँ: :count',
+            'empty' => 'आपकी खोज से कोई सेवा नहीं मिली।',
+            'reset' => 'फ़िल्टर हटाएँ',
+            'demo' => 'उदाहरण के शुल्क',
+            'updated' => 'पिछला अपडेट',
+            'billing' => 'लागत का अनुमान और बिल',
+            'billing_link' => 'अनुमान और बिल के बारे में पढ़ें (अंग्रेज़ी में)',
+        ],
+        'mr' => [
+            'description' => 'सल्ला, प्रक्रिया, तपासण्या आणि सुविधांचे शुल्क.',
+            'language' => 'भाषा',
+            'contents' => 'शुल्काचे गट',
+            'print' => 'छापा',
+            'download' => 'CSV डाउनलोड करा',
+            'search' => 'शुल्क शोधा',
+            'placeholder' => 'सेवा शोधा, उदा. ईसीजी',
+            'category' => 'गट',
+            'all' => 'सर्व गट',
+            'result' => 'दिसणाऱ्या सेवा: :count',
+            'empty' => 'तुमच्या शोधाशी जुळणारी सेवा सापडली नाही.',
+            'reset' => 'फिल्टर काढा',
+            'demo' => 'नमुना शुल्क',
+            'updated' => 'शेवटचे अद्यतन',
+            'billing' => 'खर्चाचा अंदाज आणि बिल',
+            'billing_link' => 'अंदाज आणि बिलाबद्दल वाचा (इंग्रजीत)',
+        ],
     ],
 
     // Plain-language wording of section 13(1)(a)-(k) as reported by the Joint Committee.
