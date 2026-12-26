@@ -10,7 +10,7 @@
     <title>@yield('title') | {{ $clinic['name'] }}</title>
     <meta name="description" content="@yield('description')">
     @if ($clinic['demo'])<meta name="robots" content="noindex, nofollow">@endif
-    <meta name="theme-color" content="#140d0a">
+    <meta name="theme-color" content="#0a2547">
     <link rel="icon" href="{{ asset('images/favicon.png') }}">
     <link rel="stylesheet" href="{{ asset('css/fonts.css') }}">
     <link rel="stylesheet" href="{{ asset('css/site.css') }}?v={{ filemtime(public_path('css/site.css')) }}">
